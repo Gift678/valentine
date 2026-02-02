@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Be My Valentine?</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: #fff;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 20px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.2s;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #fff;
+      color: #ff4d6d;
+    }
+
+    /* Fullscreen popup */
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #ff4d6d, #ff85a2);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 999;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .popup h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .popup p {
+      font-size: 1.3rem;
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+      .popup h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>Hey 💖</h1>
+    <p>
+      I was wondering…<br>
+      would you like to be my Valentine? 🌹
+    </p>
+
+    <div class="buttons">
+      <button class="yes" id="yesBtn" onclick="yesClicked()">Yes 💕</button>
+      <button class="no" onclick="noClicked()">No 🙈</button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Yes Popup -->
+  <div class="popup" id="popup">
+    <h1>Yayyy! ❤️🥰</h1>
+    <p>
+      You just made my day.<br>
+      Happy Valentine’s, beautiful 🌹
+    </p>
+  </div>
+
+  <script>
+    let scale = 1;
+    const yesBtn = document.getElementById("yesBtn");
+    const popup = document.getElementById("popup");
+    const card = document.getElementById("card");
+
+    function noClicked() {
+      scale += 0.15;
+      yesBtn.style.transform = `scale(${scale})`;
+    }
+
+    function yesClicked() {
+      card.style.display = "none";
+      popup.style.display = "flex";
+    }
+  </script>
+
+</body>
+</html>
